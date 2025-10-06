@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Gloss - Brilho Espelhado</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        
+        :root {
+            --primary-color: #E84A5F; 
+            --secondary-color: #FFDACC; 
+            --text-dark: #2A2A2A; 
+            --text-light: #FFFFFF;
+            --background-light: #FEF8F5; 
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--background-light);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+        }
+
+        p {
+            line-height: 1.6;
+            color: #555;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        
+        .header {
+            background-color: var(--text-light);
+            padding: 15px 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-bottom: 1px solid #eee;
+        }
+
+        .header .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            letter-spacing: 1px;
+        }
+
+        .header .logo span {
+            font-weight: 400;
+            color: var(--primary-color);
+        }
+
+       
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 20px;
+            min-height: 85vh;
+            background: linear-gradient(135deg, #FFDACC, #FEF8F5);
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, var(--primary-color), #f77c8e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--primary-color), #f8677c);
+            color: var(--text-light);
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(232, 74, 95, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-button:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 300%;
+            height: 300%;
+            background: rgba(255, 255, 255, 0.15);
+            transform: translate(-50%, -50%) rotate(45deg);
+            transition: all 0.5s ease;
+        }
+
+        .cta-button:hover:before {
+            width: 0;
+            height: 0;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(232, 74, 95, 0.5);
+        }
+
+        
+        .benefits {
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .benefits h2 {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .benefit-item {
+            padding: 20px;
+        }
+        
+        .benefit-item .icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .benefit-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        
+        
+        .shades {
+            padding: 80px 0;
+            background-color: var(--text-light);
+        }
+
+        .shades h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+
+        .shades-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .shade-card {
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .shade-card:hover {
+            transform: scale(1.05);
+        }
+
+        .shade-color {
+            width: 100%;
+            height: 200px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .shade-card p {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+       
+        .crystal { background-color: #F5E6E8; }
+        .rose-quartz { background-color: #E8C2CA; }
+        .caramel { background-color: #D69F7E; }
+        .ruby { background-color: #B85042; }
+
+        
+        .final-cta {
+            padding: 80px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--secondary-color), var(--background-light));
+        }
+
+        .final-cta h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .final-cta p {
+            margin-bottom: 30px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- Rodapé (Footer) --- */
+        .footer {
+            background-color: var(--text-dark);
+            color: var(--text-light);
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .footer p {
+            color: #ccc;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo">LUMINA<span>Gloss</span></div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Brilho Efeito Espelho. Conforto Absoluto.</h1>
+                <p>Descubra o Lumina Gloss, a nova fórmula que combina hidratação intensa com um acabamento ultra brilhante que dura por horas, sem pesar nos lábios.</p>
+                <a href="#shades" class="cta-button">Ver as Cores</a>
+            </div>
+        </section>
+
+        <section class="benefits">
+            <div class="container">
+                <h2>Por que você vai amar?</h2>
+                <div class="benefits-grid">
+                    <div class="benefit-item">
+                        <div class="icon">✨</div>
+                        <h3>Acabamento Vinílico</h3>
+                        <p>Um efeito espelhado que captura a luz e dá a ilusão de lábios mais cheios e volumosos.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="icon">💧</div>
+                        <h3>Hidratação Profunda</h3>
+                        <p>Enriquecido com Ácido Hialurônico e Vitamina E para lábios macios, suaves e hidratados o dia todo.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="icon">🌿</div>
+                        <h3>Fórmula Não Pegajosa</h3>
+                        <p>Sinta o conforto de um gloss leve que desliza suavemente sem deixar aquela sensação grudenta.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="shades" id="shades">
+            <div class="container">
+                <h2>Escolha seu brilho</h2>
+                <div class="shades-gallery">
+                    <div class="shade-card">
+                        <div class="shade-color crystal"></div>
+                        <p>01 Crystal Clear</p>
+                    </div>
+                    <div class="shade-card">
+                        <div class="shade-color rose-quartz"></div>
+                        <p>02 Rose Quartz</p>
+                    </div>
+                    <div class="shade-card">
+                        <div class="shade-color caramel"></div>
+                        <p>03 Salty Caramel</p>
+                    </div>
+                    <div class="shade-card">
+                        <div class="shade-color ruby"></div>
+                        <p>04 Ruby Red</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="final-cta">
+            <div class="container">
+                <h2>Pronta para brilhar como nunca?</h2>
+                <p>Seus lábios merecem o cuidado e o brilho espetacular do Lumina Gloss. Garanta já o seu favorito e transforme sua maquiagem.</p>
+                <a href="#" class="cta-button">Comprar Agora</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Lumina Cosmetics. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
